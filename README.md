@@ -7,11 +7,18 @@ Each benchmark runs 16 standard SOM benchmarks in a different shuffled order wit
 
 ```
 Experiment/
+  BenchmarkHarness.som                   # Subclass for experiments (use this on classpath)
   Experiment1.som ... Experiment20.som   # Shuffled-order, single-pass execution
   ExperimentRandom.som                   # Randomized order variant
 ExperimentStable/
   ExperimentStable.som                   # Base stable experiment
   ExperimentStable1.som ... ExperimentStable20.som  # Iterated execution with timing
+spec/
+  experiments.json                       # Machine-readable workloads (orders + iteration counts)
+scripts/
+  som-experiment-classpath.sh              # Prints a correct -cp string for any SOM VM
+tools/
+  extract_experiment_spec.py             # Regenerates spec/experiments.json from the .som sources
 ```
 
 ### Experiment (shuffle)
@@ -28,6 +35,27 @@ measuring per-iteration time with `system clock_monotonic`. This is useful for m
 
 NBody, PageRank, Bounce, BubbleSort, Fannkuch, Mandelbrot, Queens, QuickSort,
 Storage, DeltaBlue, Json, Permute, CD, Sieve, Towers, TreeSort
+
+## Machine-readable specification
+
+[`spec/experiments.json`](spec/experiments.json) lists every `Experiment*` / `ExperimentStable*` workload: benchmark name, `numIterations`, `innerIterations`, and execution order. Shuffle variants only differ in order; the per-benchmark iteration settings are the same everywhere (see `canonical_tuples`). Use this to reimplement the suite in another language or VM, or to verify a port.
+
+Regenerate after editing `.som` files:
+
+```sh
+python3 tools/extract_experiment_spec.py
+```
+
+## Classpath helper
+
+Any SOM implementation needs the standard library, all benchmark class directories, and this repo’s `Experiment/` and `ExperimentStable/` (the latter so stable harnesses resolve). The script prints a single colon-separated classpath (no `-cp`):
+
+```sh
+export CP="$(./scripts/som-experiment-classpath.sh /path/to/SOM-st/SOM /path/to/SOM_warmup)"
+./your-som -cp "$CP" /path/to/SOM_warmup/Experiment/Experiment1.som
+```
+
+Put `Experiment/` **before** `Examples/Benchmarks` on the classpath so `Experiment/BenchmarkHarness.som` (timing via `system ticks` in `doRuns:`) is the one loaded, matching the published harness behavior.
 
 ## Prerequisites
 
@@ -51,15 +79,16 @@ Then run with any SOM implementation (CSOM, SOM++, TruffleSOM, PySOM, RPySOM, et
 ```sh
 SOM_DIR=path/to/SOM
 BENCH_DIR=path/to/SOM_warmup
+CP="$("$BENCH_DIR/scripts/som-experiment-classpath.sh" "$SOM_DIR" "$BENCH_DIR")"
 
 # Experiment (single-pass, shuffled order)
-./som -cp $SOM_DIR/Smalltalk:$BENCH_DIR/Experiment:$SOM_DIR/Examples/Benchmarks:$SOM_DIR/Examples/Benchmarks/NBody:$SOM_DIR/Examples/Benchmarks/Json:$SOM_DIR/Examples/Benchmarks/DeltaBlue:$SOM_DIR/Examples/Benchmarks/CD \
-  $BENCH_DIR/Experiment/Experiment1.som
+./som -cp "$CP" "$BENCH_DIR/Experiment/Experiment1.som"
 
 # ExperimentStable (iterated, 100 iterations)
-./som -cp $SOM_DIR/Smalltalk:$BENCH_DIR/Experiment:$SOM_DIR/Examples/Benchmarks:$SOM_DIR/Examples/Benchmarks/NBody:$SOM_DIR/Examples/Benchmarks/Json:$SOM_DIR/Examples/Benchmarks/DeltaBlue:$SOM_DIR/Examples/Benchmarks/CD \
-  $BENCH_DIR/ExperimentStable/ExperimentStable1.som 100
+./som -cp "$CP" "$BENCH_DIR/ExperimentStable/ExperimentStable1.som" 100
 ```
+
+(Equivalent explicit `-cp` lists appear in older docs; the script stays in sync with the required directories.)
 
 For example, with CSOM:
 
@@ -77,16 +106,14 @@ cd CSOM && make
 
 ### 1. Using the provided `rebench.conf`
 
-The included `rebench.conf` defines the benchmark suites with placeholder variables.
-Copy it to your SOM project and fill in the executor and experiment sections:
+The included [`rebench.conf`](rebench.conf) defines suites with `location: .` (run ReBench from this repository root, or set `location` to an absolute path). Put the classpath on your **executor** `args:` using the output of `scripts/som-experiment-classpath.sh`, then merge the suites into your project:
 
 ```yaml
-# Add to your project's rebench.conf or adapt rebench.conf from this repo
-
 executors:
     MySOM:
-        path: .
+        path: /path/to/vm
         executable: som
+        args: "-cp <output of som-experiment-classpath.sh>"
 
 experiments:
     all:
@@ -97,36 +124,11 @@ experiments:
                 - experiment-stable
 ```
 
-You will need to adjust the `command` field in each suite to match your classpath layout.
+The suite `command` fields are relative paths such as `Experiment/%(benchmark)s.som`; they are combined with `location` for the process working directory.
 
 ### 2. Integrating into an existing ReBench config
 
-Add the experiment suites to your existing config. For example:
-
-```yaml
-benchmark_suites:
-    experiment-shuffle:
-        gauge_adapter: PlainSecondsLog
-        command: "-cp Smalltalk:Examples/Benchmarks:Examples/Benchmarks/NBody:Examples/Benchmarks/Json:Examples/Benchmarks/DeltaBlue:Examples/Benchmarks/CD path/to/som-experiment-benchmarks/Experiment/%(benchmark)s.som"
-        invocations: 500
-        benchmarks:
-            - Experiment1
-            - Experiment2
-            # ... Experiment3 through Experiment20
-            - Experiment20
-            - ExperimentRandom
-
-    experiment-stable:
-        gauge_adapter: PlainSecondsLog
-        command: "-cp Smalltalk:Examples/Benchmarks:Examples/Benchmarks/NBody:Examples/Benchmarks/Json:Examples/Benchmarks/DeltaBlue:Examples/Benchmarks/CD path/to/som-experiment-benchmarks/ExperimentStable/%(benchmark)s.som %(iterations)s"
-        invocations: 500
-        iterations: 100
-        benchmarks:
-            - ExperimentStable1
-            - ExperimentStable2
-            # ... ExperimentStable3 through ExperimentStable20
-            - ExperimentStable20
-```
+Import or copy the `experiment-shuffle` and `experiment-stable` suites from this repo’s `rebench.conf`, set `location` to this repository, and keep classpath on the executor as above. Older single-line `-cp` commands in `command:` are unnecessary if you use `location` plus executor `args`.
 
 Then run:
 
@@ -136,14 +138,7 @@ rebench -df experiment.data rebench.conf
 
 ## Dependencies on BenchmarkHarness
 
-All experiment classes inherit from `BenchmarkHarness`, which is part of the standard SOM benchmark infrastructure.
-The key methods used are:
-
-- `benchmarkClass:` / `numIterations:` / `innerIterations:` — configure which benchmark to run
-- `doRuns:` — execute the benchmark with timing
-- `printAll:` — control output verbosity
-
-Your SOM implementation's `BenchmarkHarness.som` must provide these methods.
+All experiment classes inherit from `BenchmarkHarness`. With the classpath order above, `Experiment/BenchmarkHarness.som` is used; it implements the usual `benchmarkClass:`, `numIterations:`, `innerIterations:`, `doRuns:`, and `printAll:` protocol. If you load the standard library’s `Examples/Benchmarks/BenchmarkHarness.som` instead, keep the same protocol; timing primitives may differ (`ticks` vs `clock_monotonic` in `doRuns:`).
 
 ## License
 
