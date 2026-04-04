@@ -1,0 +1,3574 @@
+{
+  "description": "SOM experiment benchmarks: each suite runs 16 standard SOM benchmarks with fixed (numIterations, innerIterations) per benchmark name; shuffle variants differ only in execution order. Stable variants repeat the full suite per outer iteration with wall-clock timing.",
+  "reference_benchmark_order": [
+    "NBody",
+    "PageRank",
+    "Bounce",
+    "BubbleSort",
+    "Fannkuch",
+    "Mandelbrot",
+    "Queens",
+    "QuickSort",
+    "Storage",
+    "DeltaBlue",
+    "Json",
+    "Permute",
+    "CD",
+    "Sieve",
+    "Towers",
+    "TreeSort"
+  ],
+  "canonical_tuples": {
+    "NBody": {
+      "numIterations": 10,
+      "innerIterations": 1
+    },
+    "PageRank": {
+      "numIterations": 10,
+      "innerIterations": 10
+    },
+    "Bounce": {
+      "numIterations": 1,
+      "innerIterations": 10
+    },
+    "BubbleSort": {
+      "numIterations": 10,
+      "innerIterations": 10
+    },
+    "Fannkuch": {
+      "numIterations": 1,
+      "innerIterations": 2
+    },
+    "Mandelbrot": {
+      "numIterations": 2,
+      "innerIterations": 2
+    },
+    "Queens": {
+      "numIterations": 2,
+      "innerIterations": 2
+    },
+    "QuickSort": {
+      "numIterations": 2,
+      "innerIterations": 2
+    },
+    "Storage": {
+      "numIterations": 1,
+      "innerIterations": 2
+    },
+    "DeltaBlue": {
+      "numIterations": 1,
+      "innerIterations": 1
+    },
+    "Json": {
+      "numIterations": 2,
+      "innerIterations": 1
+    },
+    "Permute": {
+      "numIterations": 5,
+      "innerIterations": 1
+    },
+    "CD": {
+      "numIterations": 1,
+      "innerIterations": 1
+    },
+    "Sieve": {
+      "numIterations": 10,
+      "innerIterations": 2
+    },
+    "Towers": {
+      "numIterations": 10,
+      "innerIterations": 2
+    },
+    "TreeSort": {
+      "numIterations": 1,
+      "innerIterations": 2
+    }
+  },
+  "experiments": {
+    "Experiment1": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment10": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment11": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment12": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment13": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment14": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment15": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment16": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment17": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        }
+      ]
+    },
+    "Experiment18": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        }
+      ]
+    },
+    "Experiment19": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        }
+      ]
+    },
+    "Experiment2": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment20": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment3": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment4": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment5": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment6": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment7": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "Experiment8": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        }
+      ]
+    },
+    "Experiment9": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentRandom": {
+      "kind": "shuffle",
+      "steps": [
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable1": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable10": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable11": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable12": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable13": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable14": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable15": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable16": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable17": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        }
+      ]
+    },
+    "ExperimentStable18": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        }
+      ]
+    },
+    "ExperimentStable19": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        }
+      ]
+    },
+    "ExperimentStable2": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable20": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable3": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable4": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable5": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable6": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable7": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        }
+      ]
+    },
+    "ExperimentStable8": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        }
+      ]
+    },
+    "ExperimentStable9": {
+      "kind": "stable",
+      "steps": [
+        {
+          "benchmark": "BubbleSort",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "TreeSort",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Json",
+          "numIterations": 2,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "DeltaBlue",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "QuickSort",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Bounce",
+          "numIterations": 1,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Sieve",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "CD",
+          "numIterations": 1,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "NBody",
+          "numIterations": 10,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "Fannkuch",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Queens",
+          "numIterations": 2,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Storage",
+          "numIterations": 1,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Towers",
+          "numIterations": 10,
+          "innerIterations": 2
+        },
+        {
+          "benchmark": "Permute",
+          "numIterations": 5,
+          "innerIterations": 1
+        },
+        {
+          "benchmark": "PageRank",
+          "numIterations": 10,
+          "innerIterations": 10
+        },
+        {
+          "benchmark": "Mandelbrot",
+          "numIterations": 2,
+          "innerIterations": 2
+        }
+      ]
+    }
+  }
+}
