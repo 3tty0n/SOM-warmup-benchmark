@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 # Run a SOM_warmup experiment entry with CSOM and a correct classpath.
+# This is a thin wrapper around scripts/run-som-experiment.sh with CSOM-specific defaults
+# and checks (core-lib, SOMCore.csp, default heap).
 #
 # Experiment/ must appear before Examples/Benchmarks so Experiment/BenchmarkHarness.som
 # is used. Default heap is 128 MB (CSOM's default 1 MB is too small).
@@ -13,8 +15,10 @@
 # Environment (optional):
 #   WARMUP    Repository root (default: parent of scripts/)
 #   CSOM      Path to CSOM binary (default: $WARMUP/CSOM/CSOM)
-#   SOM_LIB   Must be CSOM's core-lib (Smalltalk/ contains SOMCore.csp from "make"). Do not use a
-#             plain SOM-st/SOM Java checkout — CSOM will fail to dlopen primitives. Default: $WARMUP/CSOM/core-lib
+#   SOM_LIB   CSOM's core-lib (Smalltalk/ contains SOMCore.csp from "make"). Default: $WARMUP/CSOM/core-lib
+#
+# For other SOM implementations (Java SOM, PySOM, TruffleSOM, etc.), use:
+#   ./scripts/run-som-experiment.sh --vm ... --som-home ...
 #
 # Example:
 #   ./scripts/run-csom-experiment.sh Experiment/Experiment1.som
@@ -30,7 +34,6 @@ set -e
 
 WARMUP=${WARMUP:-$(cd "$(dirname "$0")/.." && pwd)}
 CSOM_BIN=${CSOM:-$WARMUP/CSOM/CSOM}
-# CSOM requires core-lib/Smalltalk (SOMCore.csp + Object.csp from "make"). CD can come from ./SOM via som-experiment-classpath.sh.
 SOM_LIB=${SOM_LIB:-$WARMUP/CSOM/core-lib}
 HEAP_MB=${HEAP_MB:-128}
 
@@ -78,27 +81,4 @@ if [ ! -f "$SOM_LIB/Smalltalk/SOMCore.csp" ]; then
   exit 1
 fi
 
-CP_RAW=$("$WARMUP/scripts/som-experiment-classpath.sh" "$SOM_LIB" "$WARMUP")
-
-# Put Experiment/ and ExperimentStable/ immediately after Smalltalk/ so the
-# harness from this repo wins over Examples/Benchmarks/BenchmarkHarness.som.
-CP=$(printf '%s' "$CP_RAW" | python3 -c '
-import os, sys
-parts = sys.stdin.read().strip().split(":")
-exp_i = es_i = None
-for i, p in enumerate(parts):
-    base = os.path.basename(p.rstrip(os.sep))
-    if base == "ExperimentStable":
-        es_i = i
-    elif base == "Experiment":
-        exp_i = i
-if exp_i is None or es_i is None:
-    sys.stderr.write("classpath missing Experiment or ExperimentStable paths\n")
-    sys.exit(1)
-smalltalk = parts[0]
-rest = [p for j, p in enumerate(parts[1:]) if j + 1 not in (exp_i, es_i)]
-out = [smalltalk, parts[exp_i], parts[es_i]] + rest
-print(":".join(out))
-')
-
-exec "$CSOM_BIN" -H"$HEAP_MB" -cp "$CP" "$SOM_FILE" "$@"
+exec "$WARMUP/scripts/run-som-experiment.sh" --vm "$CSOM_BIN" --som-home "$SOM_LIB" --heap "$HEAP_MB" "$SOM_FILE" "$@"
