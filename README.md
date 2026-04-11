@@ -15,10 +15,13 @@ ExperimentStable/
   ExperimentStable1.som ... ExperimentStable20.som  # Iterated execution with timing
 spec/
   experiments.json                       # Machine-readable workloads (orders + iteration counts)
+som-vms/
+  README.md                              # Using locally cloned VMs (Java SOM, PySOM, SOM++; sources are gitignored)
 scripts/
   som-experiment-classpath.sh              # Prints a correct -cp string for any SOM VM
   run-som-experiment.sh                    # Runs an experiment with any SOM (`-cp`, optional `-H` for CSOM)
   run-csom-experiment.sh                   # Same, with CSOM defaults and core-lib checks
+  setup-som-vms.sh                         # Clones and builds extra VMs into som-vms/
 tools/
   extract_experiment_spec.py             # Regenerates spec/experiments.json from the .som sources
 ```
@@ -85,6 +88,16 @@ Equivalent with explicit flags:
 If `SOM_HOME` is unset, the script uses `$WARMUP/SOM` when that directory exists (e.g. after `git clone https://github.com/SOM-st/SOM.git SOM` in the warmup repo).
 
 **CSOM** remains easiest via [`scripts/run-csom-experiment.sh`](scripts/run-csom-experiment.sh), which sets `--vm`, `--som-home` to `CSOM/core-lib`, default `--heap 128`, and checks for `SOMCore.csp`.
+
+### Obtaining Java SOM, PySOM, and SOM++ locally
+
+[`scripts/setup-som-vms.sh`](scripts/setup-som-vms.sh) clones upstream repositories into **`som-vms/`** (gitignored), initializes **`core-lib`** submodules, and runs builds where possible (`ant jar` for **som-java**, CMake for **SOM++**). See [`som-vms/README.md`](som-vms/README.md) for **`SOM_VM`** / **`SOM_HOME`** examples.
+
+```sh
+./scripts/setup-som-vms.sh
+```
+
+Use `--no-build` to only clone, `--no-sompp` to skip SOM++, `--with-truffle` to clone TruffleSOM without building. Requires **git**; builds need **ant** (Java), **cmake** (SOM++).
 
 ## Prerequisites
 
