@@ -79,7 +79,8 @@ Experiment20 = BenchmarkHarness (
         self runBenchmark.
         self benchmarkClass: CD.
         self numIterations: 1.
-        self innerIterations: 1.
+        "CD verify: only knows numAircrafts in {2,10,100,...}; innerIterations is that count."
+        self innerIterations: 2.
         self runBenchmark.
         self benchmarkClass: DeltaBlue.
         self numIterations: 1.

@@ -83,7 +83,8 @@ ExperimentStable14 = BenchmarkHarness (
 
         self benchmarkClass: CD.
         self numIterations: 1.
-        self innerIterations: 1.
+        "CD verify: only knows numAircrafts in {2,10,100,...}; innerIterations is that count."
+        self innerIterations: 2.
         self runBenchmark.
 
         self benchmarkClass: BubbleSort.
