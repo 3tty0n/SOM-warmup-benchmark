@@ -17,6 +17,8 @@ spec/
   experiments.json                       # Machine-readable workloads (orders + iteration counts)
 scripts/
   som-experiment-classpath.sh              # Prints a correct -cp string for any SOM VM
+  run-som-experiment.sh                    # Runs an experiment with any SOM (`-cp`, optional `-H` for CSOM)
+  run-csom-experiment.sh                   # Same, with CSOM defaults and core-lib checks
 tools/
   extract_experiment_spec.py             # Regenerates spec/experiments.json from the .som sources
 ```
@@ -56,6 +58,33 @@ export CP="$(./scripts/som-experiment-classpath.sh /path/to/SOM-st/SOM /path/to/
 ```
 
 Put `Experiment/` **before** `Examples/Benchmarks` on the classpath so `Experiment/BenchmarkHarness.som` (timing via `system ticks` in `doRuns:`) is the one loaded, matching the published harness behavior.
+
+### Generic experiment runner (any SOM VM)
+
+[`scripts/run-som-experiment.sh`](scripts/run-som-experiment.sh) builds the classpath (via `som-experiment-classpath.sh`), reorders `Experiment/` ahead of `Examples/Benchmarks`, and runs your VM as:
+
+`SOM_VM [-H N] -cp CLASSPATH file.som [args…]`
+
+Omit `--heap` for VMs that do not use CSOM’s `-H` flag (e.g. Java SOM: set heap inside a wrapper script or JVM options).
+
+```sh
+export WARMUP=/path/to/SOM_warmup
+export SOM_HOME=/path/to/SOM-st/SOM    # clone with Smalltalk/ + Examples/Benchmarks/
+export SOM_VM=/path/to/som.sh          # or pysom, truffle launcher, etc.
+
+"$WARMUP/scripts/run-som-experiment.sh" "$WARMUP/Experiment/Experiment1.som"
+```
+
+Equivalent with explicit flags:
+
+```sh
+./scripts/run-som-experiment.sh --vm /path/to/som.sh --som-home /path/to/SOM-st/SOM \
+  Experiment/Experiment1.som
+```
+
+If `SOM_HOME` is unset, the script uses `$WARMUP/SOM` when that directory exists (e.g. after `git clone https://github.com/SOM-st/SOM.git SOM` in the warmup repo).
+
+**CSOM** remains easiest via [`scripts/run-csom-experiment.sh`](scripts/run-csom-experiment.sh), which sets `--vm`, `--som-home` to `CSOM/core-lib`, default `--heap 128`, and checks for `SOMCore.csp`.
 
 ## Prerequisites
 
