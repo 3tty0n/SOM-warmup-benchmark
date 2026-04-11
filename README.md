@@ -90,17 +90,15 @@ CP="$("$BENCH_DIR/scripts/som-experiment-classpath.sh" "$SOM_DIR" "$BENCH_DIR")"
 
 (Equivalent explicit `-cp` lists appear in older docs; the script stays in sync with the required directories.)
 
-For example, with CSOM:
+For example, with CSOM (from this **SOM_warmup** repo root, with `CSOM/` built and `CSOM/core-lib` populated):
 
 ```sh
-# Build CSOM
-git clone https://github.com/SOM-st/CSOM.git
-cd CSOM && make
-
-# Run an experiment
-./CSOM -cp ../SOM/Smalltalk:../Experiment:../SOM/Examples/Benchmarks:../SOM/Examples/Benchmarks/NBody:../SOM/Examples/Benchmarks/Json:../SOM/Examples/Benchmarks/DeltaBlue:../SOM/Examples/Benchmarks/CD \
-  ../Experiment/Experiment1.som
+(cd CSOM && make)
+cp="$(./scripts/som-experiment-classpath.sh ./CSOM/core-lib/ .)"
+./CSOM/CSOM -H128 -cp "$cp" ./Experiment/Experiment1.som
 ```
+
+The classpath script adds `Examples/AreWeFastYet/CD` (the `CD` benchmark is not under `Examples/Benchmarks/CD` on upstream SOM-st/SOM). If `CSOM/core-lib` does not contain that directory, the script also tries `./SOM/Examples/AreWeFastYet/CD`. **CSOM must use `CSOM/core-lib` as the library root** (built with `make` so `Smalltalk/SOMCore.csp` exists); do not point `-cp` at a standalone `SOM/` clone, or primitive `dlopen` will fail.
 
 ## Running with ReBench
 
